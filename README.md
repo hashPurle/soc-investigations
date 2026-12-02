@@ -1,4 +1,4 @@
-Windows SOC Investigations
+SOC Investigations
 
 A hands-on cybersecurity portfolio documenting Windows authentication analysis, log investigation, evidence validation, and SOC reporting.
 
