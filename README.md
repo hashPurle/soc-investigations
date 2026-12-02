@@ -11,6 +11,13 @@ Case 001 — Windows Authentication Analysis
 
 [View Case 001](./case-001-authentication/)
 
+Case 002 — SIEM Alert Triage and Investigation
+
+- Focus: Suricata IDS Alerts, HTTP/DNS Streams, and Windows Sysmon Correlation
+- Tools: Splunk Enterprise (BOTS v1), Suricata, Sysmon, Git, GitHub
+- Skills: Alert triage, false-positive filtering, web shell and C2 traffic analysis, evidence-based reporting
+
+[View Case 002](./case-002-siem-alert-triage)
 
 Methodology:
 
