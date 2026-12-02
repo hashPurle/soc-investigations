@@ -58,15 +58,19 @@ A full event-by-event table is in `evidence-timeline.md`. The main events are:
 7. Findings:
 Finding 1 - Automated Vulnerability Scanning (`40.80.148.42` -> `we1149srv`)
 External IP `40.80.148.42` generated `538` Suricata alerts and `20,996` HTTP requests using the Acunetix web scanner (MITRE ATT&CK `T1595.002`). While this scan mapped out the `/joomla` directory and tested SQLi, XSS, and Shellshock payloads, the server returned `403 Forbidden` and `404 Not Found` responses to the exploit probes. This IP was used for noisy reconnaissance rather than post-exploitation.
+![Suricata Alert Triage](./screenshots/01-suricata-alert-triage.png)
 
 Finding 2 - Joomla Admin Brute-Force and Web Shell Compromise (`23.22.63.114` -> `we1149srv`)
 A second external IP, `23.22.63.114`, carried out a focused brute-force attack (`T1110`) against `/joomla/administrator/index.php`, sending `412` `POST` login requests in 90 seconds. Roughly nine minutes later, `23.22.63.114` began accessing a newly created PHP file at `/joomla/agent.php` (`194` `GET` requests, all returning `HTTP 200 OK`), confirming a web shell (`T1505.003`). The web server `we1149srv` then initiated two outbound connections to `23.22.63.114` on port `1337` to download `/poisonivy-is-coming-for-you-batman.jpeg` (`T1105` and `T1491.001`).
+![Joomla Brute-Force and Web Shell Activity](./screenshots/03-joomla-bruteforce-webshell.png)
 
 Finding 3 - Authorized Internal Vulnerability Scanner (`192.168.2.50`)
 Suricata flagged RDP DoS (`3389`) and SMB (`445`) scan alerts coming from internal IP `192.168.2.50`. Checking HTTP logs from that IP showed the `Nessus` User-Agent string, confirming this was an authorized internal vulnerability scan and not an attacker moving laterally.
+![Authorized Internal Nessus Scanner](./screenshots/02-nessus-false-positive-triage.png)
 
 Finding 4 - Workstation Ransomware C2 Traffic (`we8105desk` / `192.168.250.100`)
 Two weeks after the web server breach, workstation `we8105desk` (`192.168.250.100`) triggered Suricata alerts for Cerber ransomware `.onion` DNS lookups (`T1071.004`) and made `20` reverse DNS queries for external IP `199.117.103.176`. Because this happened on a different internal host two weeks later, it is a separate active malware infection.
+![Workstation Reverse DNS and Cerber Alert](./screenshots/04-we8105desk-dns-cerber.png)
 
 8. Analyst Disposition:
 * Web Server Attack (`40.80.148.42` and `23.22.63.114` -> `we1149srv`): True Positive - Confirmed Web Server Compromise and Defacement. Escalate to Tier-2 Incident Response to take the server offline and rebuild it.
