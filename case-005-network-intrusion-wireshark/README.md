@@ -14,9 +14,6 @@ Case 005: Network Intrusion & Packet Forensics (NetSupport RAT)
 2. Traffic Baselining & Filtering: Filtered out Active Directory startup noise (`_ldap`, `_kerberos`, `WPAD`), Microsoft NCSI checks (`connecttest.txt`), and Windows/Edge telemetry to isolate third-party DNS queries, TLS SNI handshakes, and HTTP requests.
 3. HTTP Object Extraction & Stream Reconstruction: Used `File -> Export Objects -> HTTP` and `Follow -> HTTP Stream` to carve transferred files, inspect server headers, and decode NetSupport RAT C2 protocol commands.
 
-![IPv4 Conversations Triage](screenshots/01-ipv4-conversations-triage.png)
-![Kerberos User Attribution](screenshots/02-kerberos-user-attribution.png)
-
 ---
 
 3. Key Findings & Attack Chain
@@ -25,13 +22,10 @@ Case 005: Network Intrusion & Packet Forensics (NetSupport RAT)
 2. Decoy Video Delivery & Staged Execution (`23:51:49` – `23:51:59` UTC):
    * The host resolved `vericheckusgo[.]com` (`96.62.224[.]200`) and downloaded `/5555.mp4` (`6,045,311` bytes, valid `ftypisom` MP4 video container) over HTTP.
    * No executable or script binary was transferred over cleartext HTTP (`Export Objects -> HTTP` yielded only `connecttest.txt`, `5555.mp4`, and `fakeurl.htm`), indicating payload staging occurred over encrypted HTTPS (`TLSv1.3`) or via user-assisted clipboard execution (ClickFix).
-     ![Initial Redirect Infrastructure](screenshots/03-initial-redirect-and-staging.png)
      
 3. NetSupport RAT C2 Resolution & Beaconing (`23:52:05` UTC onward):
    * The host queried `dasiiiitt[.]com`, resolving to `93.152.209[.]36` (identifying a third-octet discrepancy against the initial alert string `93.152.209[.]136`).
    * At `23:52:07` UTC, `User-Agent: NetSupport Manager/1.3` initiated HTTP `POST` requests to `hxxp://93.152.209[.]36/fakeurl.htm` (`Server: NetSupport Gateway/1.92 (Windows NT)`), issuing `CMD=POLL` (`INFO=1`, `ACK=1`) followed by encrypted `CMD=ENCD` (`ES=1`) beacons at strict **60-second intervals**.
-  ![Decoy Download and C2 DNS Resolution](screenshots/04-decoy-download-and-c2-dns.png)
-  ![NetSupport RAT C2 Beacon Stream](screenshots/06-netsupport-c2-beacon-stream.png)
 ---
 
 4. MITRE ATT&CK Mapping
