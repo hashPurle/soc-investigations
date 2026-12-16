@@ -23,14 +23,14 @@ A hands-on cybersecurity portfolio documenting endpoint telemetry analysis, SIEM
 - Tools: Splunk Enterprise (BOTS v1), Windows Sysmon, Git, GitHub
 - Skills: Parent-child process analysis, masquerading detection, shadow copy deletion triage, MITRE ATT&CK mapping
 
-[View Case 003](./case-003-cerber-ransomware/)
+[View Case 003](./case-003-malware-process-investigation/)
 
 ### Case 004 — Phishing & Infostealer Triage (ClickFix / Lumma Stealer)
 - Focus: Social Engineering Phishing Alert (`SOC338`), Obfuscated PowerShell, and `mshta.exe` Execution
 - Tools: LetsDefend SIEM/EDR, VirusTotal, MITRE ATT&CK, Git, GitHub
 - Skills: Phishing alert triage, LOLBin command-line decoding, C2 indicator validation, host containment
 
-[View Case 004](./case-004-clickfix-lumma-stealer/)
+[View Case 004](./case-004-phishing-and-identity-triage/)
 
 ### Case 005 — Network Intrusion & Packet Forensics (NetSupport RAT)
 - Focus: Enterprise Active Directory PCAP Triage, Malvertising Redirects, and HTTP C2 Beaconing
